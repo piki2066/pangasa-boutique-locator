@@ -3,7 +3,7 @@ import { searchModels, resolveBoutiques, mapsUrl, telHref, formatPhone } from '.
 const state = { data: null, selectedRef: null, term: '', province: '', size: '' };
 const $ = (id) => document.getElementById(id);
 
-// Mes de entrega para reservas de básicos de continuidad sin stock (editable).
+// 12/12/2026: ya no se reserva sin stock (no se fabrica): fuera «Reservable» y el aviso de entrega. Se deja la constante por si vuelve.
 const RESERVA_ENTREGA = 'octubre';
 
 function esc(s) { return (s ?? '').toString().replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
@@ -44,7 +44,7 @@ function cardHtml(m) {
     : `<div class="loc-noimg"><img src="osito.png" alt=""></div>`;
   return `
     <div class="loc-card" data-ref="${esc(m.ref)}" role="button" tabindex="0" aria-label="${esc(m.title)}">
-      ${m.continuity ? '<span class="loc-chiptag" title="Se puede reservar aunque no haya stock">Reservable</span>' : ''}
+
       ${img}
       <div class="cap">${esc(m.title)}<span class="ref">Ref. ${esc(m.ref)}</span></div>
     </div>`;
@@ -106,7 +106,7 @@ function renderDetail(m) {
       <div>
         <h2 class="loc-model">${esc(m.title)}</h2>
         <p class="loc-modelmeta">Ref. ${esc(m.ref)} · ${esc(m.family || '')} · disponible en ${bs.length} ${bs.length === 1 ? 'boutique' : 'boutiques'}</p>
-        ${m.continuity ? `<p class="loc-reserva">🔁 Básico de continuidad — se puede <strong>reservar aunque no haya stock</strong> · entrega prevista en <strong>${esc(RESERVA_ENTREGA)}</strong></p>` : ''}
+
         ${summary ? `<div class="loc-bmeta loc-summary">${summary}</div>` : ''}
       </div>
     </div>${cards}`;
