@@ -43,3 +43,6 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream)}
 .bpop-map{color:var(--ink);text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;font-size:12.5px}
 .bpop-map:hover{background:var(--gold-soft)}
 .leaflet-container a.leaflet-popup-close-button{color:var(--gold-deep)}
+
+/* Teselas de OpenStreetMap en gris claro, como el estilo «light» de CARTO de antes (12/12/2026) */
+.leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(0.88); }

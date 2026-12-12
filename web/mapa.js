@@ -17,9 +17,12 @@ const ositoIcon = L.divIcon({
 });
 
 const map = L.map('map', { scrollWheelZoom: true, zoomControl: true }).setView([40.2, -3.7], 6);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  subdomains: 'abcd', maxZoom: 19,
+// 12/12/2026: CARTO empezó a pedir clave (los cuadros salían con «API KEY
+// REQUIRED»). Mapa de OpenStreetMap, sin clave; en gris claro por CSS
+// (.leaflet-tile-pane en mapa.css) para que siga pareciéndose al de antes.
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  maxZoom: 19,
 }).addTo(map);
 
 const cluster = L.markerClusterGroup({
